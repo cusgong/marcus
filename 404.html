@@ -3,21 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>찾는 페이지가 없습니다 · 공명환</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="/marcus/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600..900&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-  <link rel="stylesheet" href="/marcus/styles.css?v=124dfdd40a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IUzxWhPhe5zL5ie7FqyqcH1Rscbs5+0LeRkaXnqeRu8='; style-src 'sha256-cY0IelQMl9vlBxsHB1pozqC6xcdA8ImW4m0NdIlZHA0='; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,follow">
+  <title>공명환 | 갈피</title>
+  <link rel="canonical" href="https://bestuff.org/s/galpi/marcus?lang=ko">
+  <link rel="alternate" hreflang="ko" href="https://bestuff.org/s/galpi/marcus?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://bestuff.org/s/galpi/marcus?lang=en">
+  <style>
+    body { margin: 0; padding: 2rem 1.5rem; box-sizing: border-box; min-height: 100vh; min-height: 100svh;
+      display: grid; place-items: center; background: #f6f4ee; color: #1e1a1a; word-break: keep-all;
+      overflow-wrap: anywhere; font: 1rem/1.65 "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    main { width: min(100%, 28rem); border-top: 2px solid #722f37; padding-top: 1.75rem; }
+    h1 { margin: 0; font: 600 clamp(2rem, 7vw, 3rem)/1.25 Georgia, Batang, serif; letter-spacing: -.03em; }
+    p { margin: .75rem 0 1.5rem; color: #46403f; }
+    a { display: inline-block; padding: .72rem 1.2rem; background: #722f37; color: #f6f4ee; text-decoration: none; font-weight: 700; }
+    a + a { color: #722f37; background: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid #1e1a1a; outline-offset: 4px; }
+  </style>
 </head>
-<body class="nf-body">
-  <main class="nf">
-    <p class="nf-code">404</p>
-    <h1>찾는 페이지가 없습니다</h1>
-    <p lang="en">This page does not exist</p>
-    <p class="nf-links"><a class="btn btn-solid" href="/marcus/">첫 화면으로</a><a class="btn btn-line" href="/marcus/en/" lang="en">Back to the start</a></p>
+<body>
+  <main>
+    <h1>공명환</h1>
+    <p>갈피로 프로필을 옮겼습니다.</p>
+    <a href="https://bestuff.org/s/galpi/marcus?lang=ko">프로필 보기 <span aria-hidden="true">↗</span></a>
+    <a lang="en" href="https://bestuff.org/s/galpi/marcus?lang=en">View profile in English</a>
   </main>
+  <script>
+    const english = document.documentElement.lang === "en" || /^\/marcus\/en(?:\/|$)/i.test(location.pathname);
+    const target = new URL(english ? "https://bestuff.org/s/galpi/marcus?lang=en" : "https://bestuff.org/s/galpi/marcus?lang=ko");
+    const section = location.hash.slice(1);
+    const works = ["s-aar-gpts","s-food-maker","s-bestuff-platform","s-albaaam-342","s-vision-house","s-ai-os","s-corp-workshops","s-hiring-system","s-blind-drawing","s-ilpan","s-good-stuff","s-ga-seminar"];
+    if (works.includes(section)) target.hash = section;
+    location.replace(target.href);
+  </script>
 </body>
 </html>
